@@ -65,6 +65,15 @@
     #zt-overzicht-model .zt-map button{border-radius:6px;background:#f7f5eeec;color:var(--active);border-color:var(--sky)}
     #zt-overzicht-model .zt-map .zt-lots{position:absolute;inset:0;width:100%;height:100%}
     #zt-overzicht-model .zt-lot{cursor:pointer;outline:none}
+    #zt-overzicht-model .zt-confirm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#163427a6}
+    #zt-overzicht-model .zt-confirm-card{width:min(440px,100%);background:#fff;border-radius:14px;padding:26px 26px 22px;box-shadow:0 20px 50px #16342740;color:var(--ink)}
+    #zt-overzicht-model .zt-confirm-card h3{margin:6px 0 4px;font-size:26px;line-height:1.15}
+    #zt-overzicht-model .zt-confirm-meta{color:var(--muted);margin:0 0 14px}
+    #zt-overzicht-model .zt-confirm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    #zt-overzicht-model .zt-confirm-actions button{min-height:44px;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+    #zt-overzicht-model .zt-confirm-yes{background:var(--active);color:#fff;border:1px solid var(--active)}
+    #zt-overzicht-model .zt-confirm-no{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    #zt-overzicht-model .zt-confirm-actions button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
     #zt-overzicht-model .zt-lot polygon,#zt-overzicht-model .zt-lot rect{fill:transparent;stroke:transparent;stroke-width:4;transition:fill .2s,stroke .2s}
     #zt-overzicht-model .zt-lot.zt-lot-sold polygon,#zt-overzicht-model .zt-lot.zt-lot-sold rect{fill:#8a2c1f1f}
     #zt-overzicht-model .zt-lot:hover polygon,#zt-overzicht-model .zt-lot:hover rect,#zt-overzicht-model .zt-lot:focus-visible polygon,#zt-overzicht-model .zt-lot:focus-visible rect{fill:#1d5b5659;stroke:#1d5b56}
@@ -249,7 +258,34 @@
         video.muted = true;
         if(video.autoplay) video.play().catch(updateLabel);
       }
-      const openPlot = el=>{home=Number(el.dataset.plot);tab="plans";group="outside";option=false;expanded=null;zoomIndex=0;render();root.querySelector("[data-back]")?.focus();};
+      const goToHome = i=>{home=i;tab="plans";group="outside";option=false;expanded=null;zoomIndex=0;render();root.querySelector("[data-back]")?.focus();};
+      let confirmReturn = null;
+      const closeConfirm = ()=>{root.querySelector(".zt-confirm")?.remove();confirmReturn?.focus?.();confirmReturn=null;};
+      const openPlot = el=>{
+        const i = Number(el.dataset.plot), unit = data.homes[i];
+        closeConfirm(); confirmReturn = el;
+        const box = document.createElement("div");
+        box.className = "zt-confirm";
+        box.innerHTML = `<div class="zt-confirm-card" role="dialog" aria-modal="true" aria-labelledby="zt-confirm-title">
+          <p class="zt-eyebrow">KAVEL GEKOZEN</p>
+          <h3 id="zt-confirm-title"></h3>
+          <p class="zt-confirm-meta"></p>
+          <p>Wilt u naar deze woning gaan?</p>
+          <div class="zt-confirm-actions"><button type="button" class="zt-confirm-yes"></button><button type="button" class="zt-confirm-no">Nee, terug</button></div>
+        </div>`;
+        box.querySelector("h3").textContent = `U gaat naar ${unit.name}`;
+        box.querySelector(".zt-confirm-meta").textContent = `${unit.type} · ${unit.bedrooms} slaapkamers · ${price(unit)}`;
+        box.querySelector(".zt-confirm-yes").textContent = `Ja, ga naar ${unit.name}`;
+        box.querySelector(".zt-confirm-yes").addEventListener("click", e=>{e.stopPropagation();box.remove();confirmReturn=null;goToHome(i);});
+        box.querySelector(".zt-confirm-no").addEventListener("click", e=>{e.stopPropagation();closeConfirm();});
+        box.addEventListener("click", e=>{e.stopPropagation();if(e.target===box) closeConfirm();});
+        box.addEventListener("keydown", e=>{
+          if(e.key==="Escape"){e.preventDefault();closeConfirm();}
+          if(e.key==="Tab"){const b=[...box.querySelectorAll("button")];const k=b.indexOf(document.activeElement);e.preventDefault();b[(k+(e.shiftKey?-1:1)+b.length)%b.length].focus();}
+        });
+        root.appendChild(box);
+        box.querySelector(".zt-confirm-yes").focus();
+      };
       root.addEventListener("keydown", event=>{const el=event.target.closest?.("[data-plot]");if(el&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openPlot(el);}});
       root.addEventListener("click", event=>{
         const plot = event.target.closest("[data-plot]");
