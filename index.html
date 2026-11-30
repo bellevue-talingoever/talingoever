@@ -149,7 +149,7 @@
       function overview(){
         return `<div class="zt-hero">
           ${videoMedia("zomertaling-waterzijde.mp4",{src:data.hero,title:"Zomertalingstraat aan het water"},"Zomertalingstraat vanaf het water")}
-          <div class="zt-hero-copy"><p class="zt-small" style="color:#e8dcb0">TALINGOEVER · HEERHUGOWAARD</p><h2>Wonen aan het water<br>in De Draai.</h2><p>Ontdek vijf woningen aan de Zomertalingstraat. Bekijk de woningen, kies uw favoriet en schrijf u in.</p>${show("Bekijk de woningen","browse",1)}</div>
+          <div class="zt-hero-copy"><p class="zt-small" style="color:#e8dcb0">TALINGOEVER · HEERHUGOWAARD</p><h2>Wonen aan het water<br>in De Draai.</h2><p>Bijzonder wonen aan de Zomertalingstraat. Ontdek de vijf exclusieve woningen, laat u inspireren en schrijf u in voor de woning van uw voorkeur.</p>${show("Bekijk de woningen","browse",1)}</div>
         </div><div class="zt-section-heading"><div><p class="zt-eyebrow">ZOMERTALINGSTRAAT · HEERHUGOWAARD</p><h3 id="zt-homes-title">Welke woning past bij u?</h3></div><p>Vijf woningen. Uw eigen plek aan het water.</p></div>
           <div class="zt-row" role="group" aria-label="Manier van kiezen">${show("Woningoverzicht","map",0,!map)}${show("Kies op verkaveling","map",1,map)}<a href="./verken-3d/index.html" style="display:inline-flex;padding:11px 18px;border:1px solid #cfc6a6;border-radius:8px;background:#f1eee2;color:#1d5b56;text-decoration:none;font-weight:600">Verken het project in 3D ↗</a></div>
           ${map ? mapView() : `<div class="zt-homes">${data.homes.map((unit,i)=>`<button type="button" class="zt-tile" data-home="${i}">
