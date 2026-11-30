@@ -167,15 +167,14 @@
       const zoomLevels = [1, 1.5, 2, 3, 4];
       let zoomIndex = 0;
       function focusedMedia(item, plans){
-        const pageNumber = plans && !item.imageOnly && !item.pdf ? Number(item.src.match(/b-(\d+)\.webp$/)[1]) : null;
-        const link = plans && !item.imageOnly ? (item.pdf || data.pdf + "#page=" + pageNumber) : item.src;
+        const link = item.src;
         return `<div class="zt-focus${plans ? " zt-focus-plan" : ""}">
           <div class="zt-row zt-zoom-controls">
             ${show(plans?"Terug naar plattegronden":"Terug naar beelden","close",1)}
             <button type="button" data-zoom="-1" aria-label="Uitzoomen" disabled>−</button>
             <span data-zoom-label aria-live="polite">100%</span>
             <button type="button" data-zoom="1" aria-label="Inzoomen">+</button>
-            <a class="zt-full-link" href="${link}" target="_blank" rel="noopener">${plans && !item.imageOnly ? "Open dit blad in PDF ↗" : "Open op ware grootte ↗"}</a>
+            <a class="zt-full-link" href="${link}" target="_blank" rel="noopener">Open op ware grootte ↗</a>
           </div>
           <div class="zt-zoom-window" data-zoom-window tabindex="0" role="region" aria-label="${item.title}">
             <img src="${item.src}" alt="${item.title}">
