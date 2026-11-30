@@ -222,7 +222,7 @@
           : (group==="project"?data.project:unit[group]).map(src=>data.photos[src]);
         const tabs = show("Plattegronden","tab","plans",plans)+show("Impressies","tab","photos",!plans);
         const controls = plans
-          ? show("Basis","option",0,!option)+show("Badkamer beneden","option",1,option)
+          ? show("Basis","option",0,!option)+show("Optie 2e badkamer en 4e slaapkamer begane grond","option",1,option)
           : [["outside","Buiten"],["inside","Binnen"],["floor3d","1e verdieping (3D)"],["project","Project"]].map(([key,label])=>show(label,"group",key,group===key)).join("");
         const current = list[expanded];
         const gallery = expanded!==null && current
