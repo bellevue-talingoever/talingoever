@@ -217,11 +217,11 @@
           : "<p>Voor deze woning is geen binnenimpressie beschikbaar.</p>";
         return `${show("← Alle woningen","back",1)}
           <header><div><p class="zt-small">ZOMERTALINGSTRAAT</p><h2>${unit.name}</h2><p>${unit.type}</p>
-            <p class="zt-price">${price(unit)}</p><p class="zt-small">${statusLabel(unit)} · ${unit.bedrooms} slaapkamers</p>${unit.status === "verkocht" ? "" : `<a class="zt-primary zt-register zt-download" href="./Zomertalingstraat-inschrijfformulier.pdf" download>Download inschrijfformulier (PDF)</a>`}</div>
+            <p class="zt-price">${price(unit)}</p><p class="zt-small">${statusLabel(unit)} · ${unit.bedrooms} slaapkamers</p>${unit.status === "verkocht" ? "" : `<a class="zt-primary zt-register zt-download" href="./Inschrijfformulier-Talingoever.pdf" download>Download inschrijfformulier (PDF)</a>`}</div>
             ${heroMedia(unit)}</header>
           <div class="zt-body"><div class="zt-row" role="group" aria-label="Woninginformatie">${tabs}</div>
             <p class="zt-small">${plans?"Klik op een plattegrond om te vergroten.":"Beelden van de woning en het project"}</p><div class="zt-row">${controls}</div>
-            ${plans&&option&&unit.note?`<p class="zt-small">${unit.note}</p>`:""}${gallery}</div><div class="zt-mobile-register"><div><small>${unit.name}</small><strong>${price(unit)}</strong></div>${unit.status === "verkocht" ? "" : `<a class="zt-primary zt-download" href="./Zomertalingstraat-inschrijfformulier.pdf" download>Download inschrijfformulier (PDF)</a>`}</div>`;
+            ${plans&&option&&unit.note?`<p class="zt-small">${unit.note}</p>`:""}${gallery}</div><div class="zt-mobile-register"><div><small>${unit.name}</small><strong>${price(unit)}</strong></div>${unit.status === "verkocht" ? "" : `<a class="zt-primary zt-download" href="./Inschrijfformulier-Talingoever.pdf" download>Download inschrijfformulier (PDF)</a>`}</div>`;
       }
       function render(){
         screen.innerHTML = home===null ? overview() : detail();
