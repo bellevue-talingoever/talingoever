@@ -22,6 +22,7 @@
   <button class="nav-toggle" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Menu</span></button>
   <nav id="menu">
     <a href="#paarden">Onze paarden</a>
+    <a href="#ras">Het ras</a>
     <a href="#fokwerk">Fokwerk</a>
     <a href="#te-koop">Te koop</a>
     <a href="#contact" class="nav-cta">Contact</a>
@@ -52,6 +53,13 @@
     </div>
   </section>
 
+  <section id="ras" class="section ras">
+    <p class="eyebrow reveal">Het Friese paard</p>
+    <h2 class="reveal">Bijna verdwenen, <em>nu wereldberoemd</em></h2>
+    <ol class="timeline" id="timeline"></ol>
+    <ul class="kenmerken" id="kenmerken"></ul>
+  </section>
+
   <section id="paarden" class="section">
     <div class="section-head">
       <p class="eyebrow reveal">Onze paarden</p>
@@ -65,6 +73,13 @@
       <button class="chip" data-filter="jong">Jonge paarden</button>
     </div>
     <div class="horse-grid" id="horse-grid"></div>
+  </section>
+
+  <section id="begrippen" class="section">
+    <p class="eyebrow reveal">Wat betekent het?</p>
+    <h2 class="reveal">Stamboektaal, <em>kort uitgelegd</em></h2>
+    <p class="reveal muted">Beweeg over een kaart of tik erop.</p>
+    <div class="flips" id="flips"></div>
   </section>
 
   <section id="fokwerk" class="section fokwerk">
@@ -82,7 +97,14 @@
         <li class="reveal"><b>03</b><div><h3>Opfok</h3><p>Veulens groeien op in de kudde en worden op de veulenkeuring aan het stamboek voorgesteld.</p></div></li>
         <li class="reveal"><b>04</b><div><h3>Opleiding</h3><p>Rustig zadelmak maken en verder opleiden, afgestemd op ieder paard.</p></div></li>
       </ol>
+      <div class="gezond" id="gezond"></div>
     </div>
+  </section>
+
+  <section id="fokjaar" class="section">
+    <p class="eyebrow reveal">Het fokjaar</p>
+    <h2 class="reveal">Een jaar <em>op stal</em></h2>
+    <div class="year-strip reveal" id="year-strip"></div>
   </section>
 
   <section id="te-koop" class="section">
@@ -92,6 +114,10 @@
       <p class="reveal muted">Al onze verkooppaarden zijn klinisch en röntgenologisch gekeurd. Proefrijden kan op afspraak.</p>
     </div>
     <div class="horse-grid" id="sale-grid"></div>
+    <div class="kopen">
+      <ol class="koop-steps" id="koop-steps"></ol>
+      <div class="faq" id="faq"></div>
+    </div>
   </section>
 
   <section id="contact" class="section contact">
@@ -130,6 +156,7 @@
 </footer>
 
 <script src="data/paarden.js"></script>
+<script src="data/info.js"></script>
 <script type="module" src="js/main.min.js"></script>
 </body>
 </html>

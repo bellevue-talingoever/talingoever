@@ -78,7 +78,7 @@ window.PAARDEN = [
     inteelt: '2,4%',
     keuringen: [
       { jaar: 2016, titel: 'Centrale Keuring', resultaat: 'Kroon' },
-      { jaar: 2016, titel: 'ABPP', resultaat: '77 punten' },
+      { jaar: 2016, titel: 'ABFP', resultaat: '77 punten' },
     ],
     sport: '',
     korte: 'Kroonmerrie met prachtige bouw en uitstekende nakomelingen.',

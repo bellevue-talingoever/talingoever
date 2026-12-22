@@ -36,6 +36,33 @@ function img(src, alt, cls = '') {
   return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.closest('.ph')?.classList.add('no-photo');this.remove()">`;
 }
 
+const BEGRIP = window.BEGRIPPEN || {};
+function term(woord, label = woord) {
+  const key = Object.keys(BEGRIP).find((k) => String(woord).includes(k));
+  return key ? `<span class="tip" tabindex="0" data-tip="${esc(BEGRIP[key])}">${esc(label)}</span>` : esc(label);
+}
+
+/* ---------- Informatieblokken ---------- */
+function renderInfo() {
+  const fill = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
+  fill('#timeline', (window.GESCHIEDENIS || []).map((g) => `<li class="reveal"><b>${esc(g.jaar)}</b><p>${esc(g.tekst)}</p></li>`).join(''));
+  fill('#kenmerken', (window.KENMERKEN || []).map((k) => `<li class="reveal">${esc(k)}</li>`).join(''));
+  fill('#flips', Object.entries(BEGRIP).map(([k, v]) => `
+    <button class="flip reveal" aria-label="${esc(k)}: ${esc(v)}"><span class="flip-in">
+      <span class="flip-front">${esc(k)}</span><span class="flip-back">${esc(v)}</span>
+    </span></button>`).join(''));
+  fill('#gezond', (window.GEZOND || []).map((g) => `<div class="reveal"><b>${esc(g.groot)}</b><span>${esc(g.klein)}</span><p>${esc(g.tekst)}</p></div>`).join(''));
+  const nu = new Date().getMonth() + 1;
+  const MND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  fill('#year-strip', MND.map((m, i) => {
+    const ev = (window.FOKJAAR || []).find((e) => e.maand === i + 1);
+    return `<div class="month${ev ? ' has' : ''}${i + 1 === nu ? ' now' : ''}" style="--i:${i}"><small>${m}</small>${ev ? `<b>${esc(ev.titel)}</b><span>${esc(ev.tekst)}</span>` : ''}</div>`;
+  }).join(''));
+  fill('#koop-steps', (window.KOOPSTAPPEN || []).map((k, i) => `<li class="reveal"><b>${i + 1}</b><h3>${esc(k.titel)}</h3><p>${esc(k.tekst)}</p></li>`).join(''));
+  fill('#faq', (window.FAQ || []).map((f) => `<details class="reveal"><summary>${esc(f.v)}</summary><p>${esc(f.a)}</p></details>`).join(''));
+  $$('.flip').forEach((f) => f.addEventListener('click', () => f.classList.toggle('flipped')));
+}
+
 /* ---------- Kaart ---------- */
 function kaart(p) {
   const foto = p.fotos?.[0];
@@ -138,7 +165,7 @@ function renderHorse() {
         <h1 class="reveal">${esc(p.naam)}</h1>
         <p class="detail-ped reveal">${paardLink(vader)} <span>×</span> ${paardLink(moeder)}${mv ? ` <small>(mv. ${paardLink(mv)})</small>` : ''}</p>
         <div class="badges static reveal">
-          ${(p.predicaten || []).map((x) => `<span class="badge badge-pred">${esc(x)}</span>`).join('')}
+          ${(p.predicaten || []).map((x) => `<span class="badge badge-pred">${term(x)}</span>`).join('')}
           <span class="badge badge-${p.status}">${STATUS[p.status] || ''}</span>
           ${p.voorbeeld ? '<span class="badge badge-voorbeeld">Voorbeeldpaard</span>' : ''}
         </div>
@@ -160,7 +187,7 @@ function renderHorse() {
         ${p.sport ? `<p class="reveal muted"><b>Sport / opleiding:</b> ${esc(p.sport)}</p>` : ''}
         ${p.keuringen?.length ? `
         <h2 class="h3 reveal">Keuringen</h2>
-        <ul class="keuringen">${p.keuringen.map((k) => `<li class="reveal"><time>${esc(k.jaar)}</time><span>${esc(k.titel)}</span><b>${esc(k.resultaat)}</b></li>`).join('')}</ul>` : ''}
+        <ul class="keuringen">${p.keuringen.map((k) => `<li class="reveal"><time>${esc(k.jaar)}</time><span>${term(k.titel)}</span><b>${esc(k.resultaat)}</b></li>`).join('')}</ul>` : ''}
       </div>
       <dl class="facts reveal tilt">
         <h2 class="h3">Fokgegevens</h2>
@@ -168,15 +195,15 @@ function renderHorse() {
         ${rij('Geboortedatum', esc(datum(p.geboortedatum)))}
         ${rij('Geslacht', esc(p.geslacht))}
         ${rij('Ras', esc(p.ras))}
-        ${rij('Stamboek', esc(p.stamboek))}
-        ${rij('Predicaten', esc((p.predicaten || []).join(', ')))}
+        ${rij('Stamboek', term(p.stamboek, p.stamboek))}
+        ${rij('Predicaten', (p.predicaten || []).map((x) => term(x)).join(', '))}
         ${rij('Kleur', esc(p.kleur))}
         ${rij('Stokmaat', esc(p.stokmaat))}
         ${rij('Vader', paardLink(vader))}
         ${rij('Moeder', paardLink(moeder))}
         ${rij('Moedersvader', paardLink(mv))}
-        ${rij('Inteelt', esc(p.inteelt))}
-        ${rij('UELN', esc(p.ueln))}
+        ${rij(term('Inteelt'), esc(p.inteelt))}
+        ${rij(term('UELN'), esc(p.ueln))}
         ${rij('Chipnummer', esc(p.chip))}
         ${rij('Fokker', esc(p.fokker))}
         ${rij('Eigenaar', esc(p.eigenaar))}
@@ -337,7 +364,7 @@ function form() {
 
 /* ---------- Start ---------- */
 const page = document.body.dataset.page;
-if (page === 'home') renderHome();
+if (page === 'home') { renderHome(); renderInfo(); }
 if (page === 'paard') {
   renderHorse();
   addEventListener('hashchange', () => { renderHorse(); reveals(); tilt(); scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true }); const c = $('.hero-canvas'); if (c) { try { startScene(c, { reduced }); } catch { c.remove(); } } });
