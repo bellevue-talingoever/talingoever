@@ -3,189 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stoeterij Het Weidehof — Fokkerij, dekstation &amp; opfok</title>
-<meta name="description" content="Stoeterij Het Weidehof: fokkerij van sport- en dressuurpaarden, dekstation, opfok, pensionstalling en verkoop van jonge paarden.">
-<link rel="stylesheet" href="style.css">
+<title>Stoeterij Haalstra — Fokkerij van Friese paarden in Heerhugowaard</title>
+<meta name="description" content="Stoeterij Haalstra fokt Friese paarden in Heerhugowaard. Bekijk onze hengsten, merries en jonge paarden met foto's, video's en volledige stamboomgegevens.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-page="home">
 
-<header class="nav" id="top">
-  <a class="brand" href="#top" aria-label="Stoeterij Het Weidehof, naar boven">
-    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-9 0-17 7-17 17v8c0 3 1 6 3 8l2 13c0 4 3 6 6 6h12c3 0 6-2 6-6l2-13c2-2 3-5 3-8v-8C49 13 41 6 32 6zm0 6c6 0 11 5 11 11v8c0 2-1 3-2 4l-3 16H26l-3-16c-1-1-2-2-2-4v-8c0-6 5-11 11-11z" fill="currentColor"/></svg>
-    <span>Het Weidehof<small>Stoeterij</small></span>
-  </a>
-  <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-brand" href="index.html" aria-label="Stoeterij Haalstra, home"><img src="img/logo-haalstra.png" alt=""><span>Stoeterij <em>Haalstra</em></span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Menu</span></button>
   <nav id="menu">
-    <a href="#over">Over ons</a>
-    <a href="#hengsten">Hengsten</a>
-    <a href="#diensten">Diensten</a>
-    <a href="#verkoop">Te koop</a>
-    <a href="#agenda">Agenda</a>
+    <a href="#paarden">Onze paarden</a>
+    <a href="#fokwerk">Fokwerk</a>
+    <a href="#te-koop">Te koop</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow">Fokkerij sinds 1987</p>
-    <h1>Paarden met karakter,<br>gefokt met geduld.</h1>
-    <p class="lede">Op ruim veertig hectare weidegrond fokken, verzorgen en trainen wij dressuur- en springpaarden. Van dekking tot de eerste wedstrijd.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#hengsten">Bekijk onze hengsten</a>
-      <a class="btn btn-ghost" href="#verkoop">Paarden te koop</a>
+  <section class="hero">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="hero-logo tilt-scene" data-depth="18"><img src="img/logo-haalstra.png" alt="Logo Stoeterij Haalstra"></div>
+      <p class="eyebrow reveal">Fokkerij van Friese paarden · Heerhugowaard</p>
+      <h1 class="reveal split">Het zwarte goud,<br><em>met liefde gefokt.</em></h1>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary magnetic" href="#paarden">Ontdek onze paarden</a>
+        <a class="btn btn-ghost magnetic" href="#te-koop">Te koop</a>
+      </div>
     </div>
-  </div>
-  <svg class="hero-hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 140 C240 60 420 180 720 110 S1200 40 1440 120 V220 H0Z" fill="#c9b892" opacity=".35"/>
-    <path d="M0 180 C300 120 520 200 840 150 S1260 110 1440 170 V220 H0Z" fill="#f6f1e7"/>
-  </svg>
-</section>
+    <a class="scroll-hint" href="#intro" aria-label="Scroll naar beneden"><span></span></a>
+  </section>
 
-<section class="stats" aria-label="Kerncijfers">
-  <div><strong>40 ha</strong><span>eigen weidegrond</span></div>
-  <div><strong>3</strong><span>goedgekeurde hengsten</span></div>
-  <div><strong>±25</strong><span>veulens per jaar</span></div>
-  <div><strong>35 jaar</strong><span>fokervaring</span></div>
-</section>
+  <section id="intro" class="section intro">
+    <p class="big-quote reveal">Bij Stoeterij Haalstra draait alles om het <span class="hl">Friese paard</span>: zijn trotse uitstraling, zijn hoge beenactie en vooral zijn gouden karakter.</p>
+    <div class="counters">
+      <div class="reveal"><strong data-stat="paarden" data-count="0">0</strong><span>paarden op stal</span></div>
+      <div class="reveal"><strong data-stat="ster" data-count="0">0</strong><span>met sterpredicaat</span></div>
+      <div class="reveal"><strong data-stat="jong" data-count="0">0</strong><span>jonge paarden</span></div>
+    </div>
+  </section>
 
-<section id="over" class="section split">
-  <div>
-    <p class="eyebrow">Over ons</p>
-    <h2>Een familiebedrijf, drie generaties paardenmensen</h2>
-  </div>
-  <div class="prose">
-    <p>Wat begon met twee merries achter de boerderij van onze grootouders, is uitgegroeid tot een stoeterij waar elk jaar zo’n vijfentwintig veulens geboren worden. We fokken op gezondheid, rijdbaarheid en een goed karakter, omdat een paard pas echt waardevol is als het fijn is om mee te werken.</p>
-    <p>Onze jonge paarden groeien op in kuddes, met dagelijks weidegang en veel ruimte. Pas als ze er lichamelijk en mentaal klaar voor zijn, beginnen we rustig met zadelmak maken.</p>
-    <ul class="checks">
-      <li>Erkend KWPN-dekstation met eigen laboratorium</li>
-      <li>Ruime loopstallen en 24/7 toezicht in het veulenseizoen</li>
-      <li>Nauwe samenwerking met de dierenarts en hoefsmid</li>
-    </ul>
-  </div>
-</section>
+  <section id="paarden" class="section">
+    <div class="section-head">
+      <p class="eyebrow reveal">Onze paarden</p>
+      <h2 class="reveal">Hengsten, merries <em>&amp; jonge paarden</em></h2>
+      <p class="reveal muted">Klik op een paard voor foto's, video's, stamboom, keuringsuitslagen en alle fokgegevens.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter paarden">
+      <button class="chip is-active" data-filter="alle">Alle</button>
+      <button class="chip" data-filter="hengst">Hengsten</button>
+      <button class="chip" data-filter="merrie">Merries</button>
+      <button class="chip" data-filter="jong">Jonge paarden</button>
+    </div>
+    <div class="horse-grid" id="horse-grid"></div>
+  </section>
 
-<section id="hengsten" class="section tinted">
-  <div class="section-head">
-    <p class="eyebrow">Dekstation</p>
-    <h2>Onze hengsten</h2>
-    <p>Beschikbaar via vers en diepvriessperma. Dekgeld inclusief btw, exclusief verzendkosten.</p>
-  </div>
-  <div class="cards">
-    <article class="card">
-      <div class="card-img" style="--c1:#5a3a24;--c2:#8a5a36"><span>Vos</span></div>
-      <div class="card-body">
-        <h3>Weidehof’s Aurelius</h3>
-        <p class="meta">2014 · 1,72 m · KWPN · Dressuur</p>
-        <p>Ruime, elastische gangen en een werkwillig karakter. Vererft veel souplesse en een sterke achterhand.</p>
-        <dl><dt>Dekgeld</dt><dd>€ 950</dd></dl>
-      </div>
-    </article>
-    <article class="card">
-      <div class="card-img" style="--c1:#1f1a17;--c2:#3c322b"><span>Zwart</span></div>
-      <div class="card-body">
-        <h3>Nachtwacht</h3>
-        <p class="meta">2017 · 1,70 m · KWPN · Springen</p>
-        <p>Veel vermogen, voorzichtig en slim over de sprong. Zijn eerste nakomelingen springen inmiddels 1.20 m.</p>
-        <dl><dt>Dekgeld</dt><dd>€ 800</dd></dl>
-      </div>
-    </article>
-    <article class="card">
-      <div class="card-img" style="--c1:#7d6f62;--c2:#b3a698"><span>Schimmel</span></div>
-      <div class="card-body">
-        <h3>Zilverberk</h3>
-        <p class="meta">2019 · 1,68 m · KWPN · Dressuur</p>
-        <p>Jonge hengst met veel uitstraling en een uitzonderlijk goede galop. Prijswinnaar op de hengstenkeuring.</p>
-        <dl><dt>Dekgeld</dt><dd>€ 650</dd></dl>
-      </div>
-    </article>
-  </div>
-</section>
+  <section id="fokwerk" class="section fokwerk">
+    <div class="fok-visual reveal" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <img src="img/logo-haalstra.png" alt="">
+    </div>
+    <div>
+      <p class="eyebrow reveal">Ons fokwerk</p>
+      <h2 class="reveal">Fokken met <em>geduld en gevoel</em></h2>
+      <p class="reveal muted">Elke combinatie kiezen we zorgvuldig. We letten op gezondheid, bouw, beweging en karakter, en houden de inteelt zo laag mogelijk. Onze veulens groeien op in de wei, in een vaste kudde, met volop ruimte om paard te zijn.</p>
+      <ol class="steps">
+        <li class="reveal"><b>01</b><div><h3>De combinatie</h3><p>We selecteren hengsten op basis van KFPS-fokwaarden, exterieur en het inteeltpercentage.</p></div></li>
+        <li class="reveal"><b>02</b><div><h3>Dracht &amp; geboorte</h3><p>Onze merries worden intensief begeleid. In het veulenseizoen houden we dag en nacht toezicht.</p></div></li>
+        <li class="reveal"><b>03</b><div><h3>Opfok</h3><p>Veulens groeien op in de kudde en worden op de veulenkeuring aan het stamboek voorgesteld.</p></div></li>
+        <li class="reveal"><b>04</b><div><h3>Opleiding</h3><p>Rustig zadelmak maken en verder opleiden, afgestemd op ieder paard.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-<section id="diensten" class="section">
-  <div class="section-head">
-    <p class="eyebrow">Diensten</p>
-    <h2>Alles voor uw paard, onder één dak</h2>
-  </div>
-  <div class="services">
-    <div><h3>Inseminatie &amp; begeleiding</h3><p>Echo’s, inseminatie en drachtigheidscontrole, met uw merrie bij ons op stal of bij u thuis.</p></div>
-    <div><h3>Veulenen</h3><p>Ruime veulenboxen met camerabewaking en ervaren begeleiding rond de geboorte.</p></div>
-    <div><h3>Opfok</h3><p>Jonge paarden groeien op in leeftijdsgroepen op grote weides, met dagelijkse controle.</p></div>
-    <div><h3>Pensionstalling</h3><p>Box of loopstal, met weidegang, rijbak (20×60) en overdekte longeercirkel.</p></div>
-    <div><h3>Zadelmak maken</h3><p>Rustig en stap voor stap, afgestemd op het tempo van het individuele paard.</p></div>
-    <div><h3>Verkoopbemiddeling</h3><p>Wij presenteren uw paard professioneel, met foto, video en proefrijden op locatie.</p></div>
-  </div>
-</section>
+  <section id="te-koop" class="section">
+    <div class="section-head">
+      <p class="eyebrow reveal">Te koop</p>
+      <h2 class="reveal">Vind uw <em>nieuwe vriend</em></h2>
+      <p class="reveal muted">Al onze verkooppaarden zijn klinisch en röntgenologisch gekeurd. Proefrijden kan op afspraak.</p>
+    </div>
+    <div class="horse-grid" id="sale-grid"></div>
+  </section>
 
-<section id="verkoop" class="section tinted">
-  <div class="section-head">
-    <p class="eyebrow">Te koop</p>
-    <h2>Jonge paarden uit eigen fokkerij</h2>
-    <p>Alle paarden zijn klinisch en röntgenologisch gekeurd. Proefrijden op afspraak.</p>
-  </div>
-  <div class="filter" role="group" aria-label="Filter op discipline">
-    <button class="chip is-active" data-filter="alle">Alle</button>
-    <button class="chip" data-filter="dressuur">Dressuur</button>
-    <button class="chip" data-filter="springen">Springen</button>
-    <button class="chip" data-filter="veulen">Veulens</button>
-  </div>
-  <div class="sale-list">
-    <article class="sale" data-cat="dressuur"><div><h3>Weidehof’s Belle</h3><p>Merrie · 2021 · v. Aurelius · zadelmak</p></div><span class="price">€ 18.500</span></article>
-    <article class="sale" data-cat="springen"><div><h3>Storm</h3><p>Ruin · 2020 · v. Nachtwacht · springt 1.10 m</p></div><span class="price">€ 22.000</span></article>
-    <article class="sale" data-cat="veulen"><div><h3>Hengstveulen ‘Z’</h3><p>Hengst · 2026 · v. Zilverberk · speenveulen</p></div><span class="price">€ 6.500</span></article>
-    <article class="sale" data-cat="dressuur"><div><h3>Cantate</h3><p>Merrie · 2020 · v. Aurelius · M-dressuur</p></div><span class="price">Op aanvraag</span></article>
-    <article class="sale" data-cat="veulen"><div><h3>Merrieveulen ‘N’</h3><p>Merrie · 2026 · v. Nachtwacht · speenveulen</p></div><span class="price">€ 5.750</span></article>
-  </div>
-</section>
-
-<section id="agenda" class="section">
-  <div class="section-head">
-    <p class="eyebrow">Agenda</p>
-    <h2>Komende evenementen</h2>
-  </div>
-  <ol class="events">
-    <li><time datetime="2027-02-13"><b>13</b>feb</time><div><h3>Hengstenpresentatie</h3><p>Onze dekhengsten onder het zadel en aan de hand. Vrij toegankelijk, aanvang 13.00 uur.</p></div></li>
-    <li><time datetime="2027-04-10"><b>10</b>apr</time><div><h3>Open stal &amp; veulendag</h3><p>Maak kennis met de veulens van dit jaar en kijk achter de schermen.</p></div></li>
-    <li><time datetime="2027-08-21"><b>21</b>aug</time><div><h3>Veulenkeuring</h3><p>Stamboekkeuring op locatie, ook open voor veulens van externe fokkers.</p></div></li>
-  </ol>
-</section>
-
-<section id="contact" class="section contact">
-  <div>
-    <p class="eyebrow">Contact</p>
-    <h2>Kom gerust langs</h2>
-    <p>Bezoek is welkom op afspraak. Bel of stuur een bericht, we reageren binnen één werkdag.</p>
-    <address>
-      Stoeterij Het Weidehof<br>
-      Weideweg 12<br>
-      1234 AB Ergens<br><br>
-      <a href="tel:+31600000000">06 00 00 00 00</a><br>
-      <a href="mailto:info@example.nl">info@example.nl</a>
-    </address>
-  </div>
-  <form class="form" id="contact-form">
-    <label>Naam<input name="naam" required autocomplete="name"></label>
-    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
-    <label>Onderwerp
-      <select name="onderwerp">
-        <option>Dekking / inseminatie</option>
-        <option>Paard te koop</option>
-        <option>Pensionstalling</option>
-        <option>Anders</option>
-      </select>
-    </label>
-    <label>Bericht<textarea name="bericht" rows="5" required></textarea></label>
-    <button class="btn btn-primary" type="submit">Verstuur bericht</button>
-    <p class="form-note" role="status" aria-live="polite"></p>
-  </form>
-</section>
+  <section id="contact" class="section contact">
+    <div>
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Kom kennismaken <em>op stal</em></h2>
+      <p class="reveal muted">U bent van harte welkom op afspraak. Stuur ons een bericht en we nemen snel contact met u op.</p>
+      <address class="reveal">
+        <strong>Stoeterij Haalstra</strong><br>
+        Jan Glijnisweg 52B<br>
+        1702 PD Heerhugowaard
+      </address>
+      <a class="btn btn-ghost magnetic reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Jan+Glijnisweg+52B+1702+PD+Heerhugowaard" target="_blank" rel="noopener">Route plannen ↗</a>
+    </div>
+    <form class="form reveal tilt" id="contact-form">
+      <label>Naam<input name="naam" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Onderwerp
+        <select name="onderwerp">
+          <option>Interesse in een paard</option>
+          <option>Dekking / fokkerij</option>
+          <option>Bezoek op stal</option>
+          <option>Anders</option>
+        </select>
+      </label>
+      <label>Bericht<textarea name="bericht" rows="5" required></textarea></label>
+      <button class="btn btn-primary" type="submit">Verstuur bericht</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </section>
 </main>
 
 <footer class="footer">
-  <p>© <span id="year">2026</span> Stoeterij Het Weidehof</p>
-  <a href="#top">Naar boven ↑</a>
+  <img src="img/logo-haalstra.png" alt="">
+  <p>© <span class="year">2026</span> Stoeterij Haalstra · Jan Glijnisweg 52B, 1702 PD Heerhugowaard</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="data/paarden.js"></script>
+<script type="module" src="js/main.min.js"></script>
 </body>
 </html>
