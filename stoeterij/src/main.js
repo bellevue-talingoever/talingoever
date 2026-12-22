@@ -30,7 +30,7 @@ const naamVan = (x) => (typeof x === 'string' ? x : x?.naam || '');
 const vindPaard = (naam) => PAARDEN.find((p) => p.naam === naam);
 function paardLink(naam) {
   const p = vindPaard(naam);
-  return p ? `<a href="paard.html?id=${encodeURIComponent(p.id)}">${esc(naam)}</a>` : esc(naam);
+  return p ? `<a href="paard.html#${encodeURIComponent(p.id)}">${esc(naam)}</a>` : esc(naam);
 }
 function img(src, alt, cls = '') {
   return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.closest('.ph')?.classList.add('no-photo');this.remove()">`;
@@ -44,7 +44,7 @@ function kaart(p) {
     p.voorbeeld ? '<span class="badge badge-voorbeeld">Voorbeeld</span>' : '',
   ].join('');
   return `
-  <a class="horse-card tilt reveal" data-cat="${esc(p.categorie)}" href="paard.html?id=${encodeURIComponent(p.id)}">
+  <a class="horse-card tilt reveal" data-cat="${esc(p.categorie)}" href="paard.html#${encodeURIComponent(p.id)}">
     <div class="ph ${foto ? '' : 'no-photo'}">${foto ? img(foto, p.naam) : ''}<div class="badges">${badges}</div></div>
     <div class="hc-body">
       <p class="hc-meta">${esc(CAT[p.categorie] || p.geslacht)} · ${esc(p.geboortedatum?.slice(0, 4))}${p.predicaten?.length ? ' · ' + esc(p.predicaten.join(', ')) : ''}</p>
@@ -110,7 +110,7 @@ function video(v) {
 }
 
 function renderHorse() {
-  const id = new URLSearchParams(location.search).get('id');
+  const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('id');
   const i = Math.max(0, PAARDEN.findIndex((p) => p.id === id));
   const p = PAARDEN[i];
   const root = $('#horse');
@@ -211,8 +211,8 @@ function renderHorse() {
   </section>` : ''}
 
   <nav class="pager section" aria-label="Andere paarden">
-    <a href="paard.html?id=${encodeURIComponent(prev.id)}" class="reveal"><small>← Vorige</small>${esc(prev.naam)}</a>
-    <a href="paard.html?id=${encodeURIComponent(next.id)}" class="reveal"><small>Volgende →</small>${esc(next.naam)}</a>
+    <a href="paard.html#${encodeURIComponent(prev.id)}" class="reveal"><small>← Vorige</small>${esc(prev.naam)}</a>
+    <a href="paard.html#${encodeURIComponent(next.id)}" class="reveal"><small>Volgende →</small>${esc(next.naam)}</a>
   </nav>`;
 
   // Lightbox
@@ -338,7 +338,10 @@ function form() {
 /* ---------- Start ---------- */
 const page = document.body.dataset.page;
 if (page === 'home') renderHome();
-if (page === 'paard') renderHorse();
+if (page === 'paard') {
+  renderHorse();
+  addEventListener('hashchange', () => { renderHorse(); reveals(); tilt(); scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true }); const c = $('.hero-canvas'); if (c) { try { startScene(c, { reduced }); } catch { c.remove(); } } });
+}
 $$('.year').forEach((y) => (y.textContent = new Date().getFullYear()));
 
 let lenis = null;
@@ -359,6 +362,6 @@ if (canvas) {
 }
 
 // Ankers bij binnenkomst vanaf een andere pagina
-if (location.hash && $(location.hash)) {
+if (page === 'home' && location.hash && $(location.hash)) {
   setTimeout(() => (lenis ? lenis.scrollTo($(location.hash), { offset: -70, immediate: true }) : $(location.hash).scrollIntoView()), 60);
 }
